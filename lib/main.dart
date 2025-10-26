@@ -41,62 +41,197 @@ class MyHome extends StatelessWidget {
         ],
       ),
       //Latihan Column and Row
-      body: Padding(
-        // padding / space diantara child
-        padding: EdgeInsets.all(16),
-        child: Column(
-          //Column paling atas
-          children: [
-            Text(
-              "Row Horizontal ( → )",
-              style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 10),
-            Container(
-              padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Colors.black),
+      body: SingleChildScrollView(
+        controller: ScrollController(),
+        child: Padding(
+          // padding / space diantara child
+          padding: EdgeInsets.all(16),
+          child: Column(
+            //Column paling atas
+            // default CrossAxisAlignment.center
+            //Todo rubah2 disini
+            //crossAxisAlignment: CrossAxisAlignment.stretch
+            crossAxisAlignment: CrossAxisAlignment.center,
+
+            children: [
+              Text(
+                "Row Horizontal ( → )",
+                style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
               ),
-              child: Row(
-                // menggunakan children untuk membuat column
+              SizedBox(height: 10),
+              Container(
+                padding: EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.black),
+                ),
+                //Contoh Row
+                child: Row(
+                  //Todo change
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  //mainAxisSize: MainAxisSize.max,
+                  // menggunakan children untuk membuat column
+                  //mainAxisSize: MainAxisSize.max,
+                  children: [
+                    LabeledBox("A", Colors.red, 50.0, 60.0),
+
+                    SizedBox(width: 10),
+                    LabeledBox("B", Colors.blue, 40.0, 60.0),
+
+                    SizedBox(width: 10),
+                    LabeledBox("C", Colors.yellow, 40.0, 60.0),
+                  ],
+                ),
+              ),
+              SizedBox(height: 20),
+              Text(
+                "Column Vertical (↓) ",
+                style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 10),
+              // Container untuk contoh Column
+              Container(
+                padding: EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.black),
+                ),
+                //Contoh Column
+                child: Column(
+                  //crossAxisAlignment: CrossAxisAlignment.stretch,
+                  // menggunakan children untuk membuat column
+                  children: [
+                    LabeledBox("A", Colors.red, 40.0, 60.0),
+                    SizedBox(height: 10),
+                    LabeledBox("B", Colors.blue, 40.0, 60.0),
+                    SizedBox(height: 10),
+                    LabeledBox("C", Colors.yellow, 40.0, 60.0),
+                  ],
+                ),
+              ),
+              // Create Card manual
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  LabeledBox("A", Colors.red, 40.0, 60.0),
+                  Container(
+                    // Jarak antar card
+                    margin: EdgeInsets.all(8),
+                    // Ukuran card
+                    width: 180,
+                    height: 280,
+                    // Styling card
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 8,
+                          offset: Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    // Clip image agar tidak keluar dari rounded corners
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Image.network(
+                          "https://images.unsplash.com/flagged/photo-1559502867-c406bd78ff24?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=685&q=80",
+                          width: 200.0,
+                          height: 200.0,
+                          fit: BoxFit.cover,
+                        ),
 
-                  SizedBox(width: 10),
-                  LabeledBox("B", Colors.blue, 40.0, 60.0),
+                        // Info produk
+                        Padding(
+                          padding: EdgeInsets.all(12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Sepatu Nike Air Max",
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              SizedBox(height: 4),
+                              Text(
+                                "Rp 1.299.000",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.orange,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  //card buat pakai container
+                  Container(
+                    // Jarak antar card
+                    margin: EdgeInsets.all(10),
+                    // Ukuran card
+                    width: 180,
+                    height: 280,
+                    // Styling card
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 8,
+                          offset: Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    // Clip image agar tidak keluar dari rounded corners
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Image.network(
+                          "https://images.unsplash.com/flagged/photo-1559502867-c406bd78ff24?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=685&q=80",
+                          width: 200.0,
+                          height: 200.0,
+                          fit: BoxFit.cover,
+                        ),
 
-                  SizedBox(width: 10),
-                  LabeledBox("C", Colors.yellow, 40.0, 60.0),
+                        // Info produk
+                        Padding(
+                          padding: EdgeInsets.all(12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Sepatu Nike Air Max",
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              SizedBox(height: 4),
+                              Text(
+                                "Rp 1.299.000",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.orange,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
-            ),
-            SizedBox(height: 20),
-            Text(
-              "Column Vertical (↓) ",
-              style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 10),
-            Container(
-              padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Colors.black),
-              ),
-              child: Column(
-                // menggunakan children untuk membuat column
-                children: [
-                  LabeledBox("A", Colors.red, 40.0, 60.0),
-                  SizedBox(height: 10),
-                  LabeledBox("B", Colors.blue, 40.0, 60.0),
-                  SizedBox(height: 10),
-                  LabeledBox("C", Colors.yellow, 40.0, 60.0),
-                ],
-              ),
-            ),
-          ],
+
+              /////////
+            ],
+          ),
         ),
       ),
     );
